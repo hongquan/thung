@@ -143,22 +143,7 @@ VT, FF, NEL, LS, and PS also break lines (see the differences below).
 
 ### Supported keys
 
-| Key | Action |
-|---|---|
-| printable characters, `PasteMsg` | Insert text at the cursor |
-| `enter` | Insert a newline |
-| `tab` | Insert `tab_size` spaces |
-| `backspace`, `delete` | Remove the preceding/following scalar |
-| `left`, `right` | Move one scalar, crossing line boundaries |
-| `up`, `down` | Move one logical or wrapped visual row |
-| `home`, `ctrl+a` | Start of the logical line or visual segment |
-| `end`, `ctrl+e` | End of the logical line or visual segment |
-| `pageup`, `pagedown` | Move by `height` rows (or 10 when unset) |
-| mouse wheel up/down | Scroll the viewport |
-
-Input, paste, and wheel messages are ignored while the widget is blurred.
-Editing and navigation operate on scalar offsets. Rendering uses terminal cell
-widths, so wide CJK characters and emoji clusters are never sliced.
+The full keyboard guide lives in the documentation (`docs/keys.rst`).
 
 ### Rendering
 
@@ -203,8 +188,11 @@ uv run zuban check python tests examples
 cargo fmt --check
 cargo clippy --all-targets -- -D warnings
 cargo test
+just docs
 uv build
 ```
+
+The documentation lives in `docs/` and builds with Sphinx (`just docs`).
 
 The test suite covers native boundary behavior, Unicode conversions, randomized
 differential editing against a Python `str`, widget editing/navigation/limits,
