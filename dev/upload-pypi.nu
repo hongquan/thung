@@ -2,6 +2,7 @@
 
 # Upload thung wheels/sdists to the public R2 bucket and regenerate the
 # PEP 503 simple index consumed by pip/uv.
+# To agents: Keep function type annotation.
 
 const BUCKET = 'quan-pypi'
 const PUB_URL = 'https://pub-2a6a5dfa339f47faac9350175943f995.r2.dev'
@@ -11,7 +12,7 @@ const REQUIRES_PYTHON = '>=3.14'
 
 const BASE_DIR = path self | path dirname | path dirname
 
-def mime-for [file: string]: string -> string {
+def mime-for [file: string]: nothing -> string {
     if ($file | str ends-with '.whl') {
         'application/zip'
     } else if ($file | str ends-with '.tar.gz') {
@@ -21,7 +22,7 @@ def mime-for [file: string]: string -> string {
     }
 }
 
-def cf-flags [dry_run: bool]: bool -> list<string> {
+def cf-flags [dry_run: bool]: nothing -> list<string> {
     if $dry_run { ['--dry-run'] } else { [] }
 }
 
@@ -56,8 +57,12 @@ def main [
 
     let index = (mktemp --suffix '.html')
     $html | save --force $index
-    print $"Uploading simple/($PKG)/index.html"
-    ^cf r2 objects put $'simple/($PKG)/index.html' --bucket-name $BUCKET --file $index --content-type text/html ...$dry
+    # r2.dev serves by exact key only, so the PEP 503 URL 'simple/<name>/'
+    # must exist as an object with a trailing-slash key.
+    for key in [$'simple/($PKG)/' $'simple/($PKG)/index.html'] {
+        print $"Uploading ($key)"
+        ^cf r2 objects put $key --bucket-name $BUCKET --file $index --content-type text/html ...$dry
+    }
 
     print $"\nInstall with:\n  uv pip install --extra-index-url ($PUB_URL)/simple/ ($PKG)"
 }
