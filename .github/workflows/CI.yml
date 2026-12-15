@@ -209,7 +209,7 @@ jobs:
       - name: Test installed wheel with Espresso extra
         run: |
           python -m venv .venv-wheel
-          .venv-wheel/bin/pip install dist/*.whl "espressoTUI>=1.4.0" pytest
+          .venv-wheel/bin/pip install dist/*.whl "espressoTUI>=1.4.0" pytest pytest-mock
           .venv-wheel/bin/python -c "from thung.espresso import RopeTextArea; ta = RopeTextArea(width=20, height=2); assert ta.line_count == 1; assert len(ta.view().splitlines()) == 2"
           .venv-wheel/bin/python -m pytest -q
 
