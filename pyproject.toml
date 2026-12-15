@@ -1,0 +1,47 @@
+[project]
+name = 'thung'
+requires-python = '>=3.14'
+classifiers = [
+  'Programming Language :: Python :: Implementation :: CPython',
+  'Programming Language :: Python :: Implementation :: PyPy',
+  'Programming Language :: Rust',
+]
+dynamic = ['version']
+readme = 'README.md'
+dependencies = []
+
+[project.optional-dependencies]
+espresso = ['espressoTUI>=1.4.0']
+
+[dependency-groups]
+dev = [
+    'pytest>=8.0',
+    'pytest-mock>=3.14',
+    'espressoTUI>=1.4.0',
+    "zuban>=0.11.2",
+]
+lint = [
+  'ruff>=0.17.7',
+]
+
+[build-system]
+requires = ['maturin>=1.16,<2.0']
+build-backend = 'maturin'
+
+[tool.maturin]
+python-source = 'src'
+module-name = 'thung._core'
+features = ['extension-module']
+
+[tool.pytest.ini_options]
+testpaths = ['tests']
+addopts = '-ra'
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.format]
+quote-style = 'single'
+
+[tool.tombi.format.rules]
+string-quote-style = 'single'
